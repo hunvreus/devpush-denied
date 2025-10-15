@@ -11,4 +11,4 @@ migrations_dir = "migrations"
 [[d1_databases]]
 binding = "DB"
 database_name = "devpush-denied"
-database_id = "60bd32c2-1044-41fa-82f2-60593ca350d5"
+database_id = "33f23fd3-0d01-4627-b35b-79ff338e0d63"
