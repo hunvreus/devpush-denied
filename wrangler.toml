@@ -1,7 +1,7 @@
 name = "devpush-denied-wh"
 main = "src/index.ts"
 routes = [
-  "api.devpu.sh/v1/denied"
+  "api.devpu.sh/v1/denied*"
 ]
 compatibility_date = "2024-10-01"
 

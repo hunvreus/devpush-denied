@@ -2,6 +2,7 @@ type D1Prepared = { bind: (...values: unknown[]) => { run: () => Promise<unknown
 type D1Database = { prepare: (query: string) => D1Prepared };
 export interface Env {
   DB: D1Database;
+  WEBHOOK_TOKEN?: string;
 }
 
 type AccessPayload = {
@@ -35,7 +36,7 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
 
-    if (req.method === "GET" && url.pathname === "/health") {
+    if (req.method === "GET" && url.pathname.endsWith("/health")) {
       return new Response(JSON.stringify({ status: "healthy" }), { status: 200, headers: CORS });
     }
 
@@ -48,6 +49,12 @@ export default {
         status: 405,
         headers: { ...CORS, Allow: "POST, OPTIONS" },
       });
+    }
+
+    const expectedToken = env.WEBHOOK_TOKEN || "";
+    const token = url.searchParams.get("token") || "";
+    if (!expectedToken || token !== expectedToken) {
+      return new Response(JSON.stringify({ error: "unauthorized" }), { status: 401, headers: CORS });
     }
 
     try {
